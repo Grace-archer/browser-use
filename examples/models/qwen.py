@@ -7,15 +7,15 @@ from browser_use import Agent, ChatOpenAI
 load_dotenv()
 import asyncio
 
-# get an api key from https://modelstudio.console.alibabacloud.com/?tab=playground#/api-key
-api_key = os.getenv('ALIBABA_CLOUD')
-base_url = 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1'
+# get an api key (DASHSCOPE_API_KEY) from https://bailian.console.aliyun.com/
+# OpenAI 兼容地址（工作空间: ws-jxzc22kycl2i3abe，华北 2 - 北京）
+api_key = os.getenv('DASHSCOPE_API_KEY')
+base_url = 'https://ws-jxzc22kycl2i3abe.cn-beijing.maas.aliyuncs.com/compatible-mode/v1'
 
-# so far we only had success with qwen-vl-max
-# other models, even qwen-max, do not return the right output format. They confuse the action schema.
-# E.g. they return actions: [{"navigate": "google.com"}] instead of [{"navigate": {"url": "google.com"}}]
-# If you want to use smaller models and you see they mix up the action schema, add concrete examples to your prompt of the right format.
-llm = ChatOpenAI(model='qwen-vl-max', api_key=api_key, base_url=base_url)
+# qwen3.7-plus: 多模态智能体模型，尚未在本仓库中被官方验证过 action schema 合规性，需自行实测
+# 如果发现 action 参数被拍扁（如 {"navigate": "google.com"} 而不是 {"navigate": {"url": "google.com"}}），
+# 可以给 ChatOpenAI 加 add_schema_to_system_prompt=True 或 remove_min_items_from_schema=True 兜底
+llm = ChatOpenAI(model='qwen3.7-plus', api_key=api_key, base_url=base_url)
 
 
 async def main():
