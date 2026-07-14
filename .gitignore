@@ -84,3 +84,6 @@ product_extraction.py
 plot.py
 
 .claude/
+
+# Local agent run artifacts (experiment outputs: logs, history, conversations, gifs)
+examples/models/runs/
